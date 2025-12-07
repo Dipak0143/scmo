@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Management & Operations | Dipak Singh</title>
+    <style>
+        /* --- NEW FONT IMPORT --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0056b3;
+            /* Professional Blue */
+            --accent-color: #28a745;
+            /* Action Green (from your image buttons) */
+            --dark-bg: #1a1a1a;
+            --light-bg: #f4f6f9;
+            --text-color: #333;
+            --text-light: #fff;
+            --font-main: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+
+        header {
+            background: #1e293b;
+            /* Lighter Slate Blue */
+            /* Dark premium background */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            /* Increased height for premium feel */
+        }
+
+        /* ... existing styles ... */
+
+        /* 2. Glassmorphism Navbar */
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            /* Dark Glass */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #222;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        /* Modern Text-Based Logo Design */
+        .logo .logo-main {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+            /* Solid White to match reference */
+        }
+
+        .logo .logo-tagline {
+            font-size: 0.65rem;
+            color: #e2e8f0;
+            /* Light grey */
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: capitalize;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            /* More breathing room */
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: #e2e8f0;
+            /* Light grey for contrast */
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Underline animation for links */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-subscribe {
+            background: linear-gradient(135deg, #0061f2 0%, #00d2ff 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 100, 255, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-subscribe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 100, 255, 0.4);
+            background: linear-gradient(135deg, #0056b3 0%, #00a8cc 100%);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn-hero {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* --- ABOUT / INTRO SECTION --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .video-placeholder {
+            background: #ddd;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+        }
+
+        .play-btn {
+            font-size: 3rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- TOOLS SECTION --- */
+        .tools-section {
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .tool-link {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- BLOGS SECTION --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-img {
+            height: 200px;
+            background: #ccc;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-tag {
+            background: #eef2ff;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .blog-content h3 {
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .blog-content p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #bbb;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .newsletter-box {
+            background: #333;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .newsletter-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 3px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            background: #444;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav .nav-links {
+                display: none;
+            }
+
+            /* Mobile menu implementation to be added via JS/CSS if needed, keeping simple for now */
+        }
+
+        /* --- NEW DYNAMIC STYLES --- */
+
+        /* 1. Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* 2. Glassmorphism Navbar */
+        header.scrolled {
+            background: rgba(30, 41, 59, 0.95);
+            /* Lighter Dark Glass */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* 3. Hero Typing Effect & Scroll Indicator */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* 4. Skills Section */
+        .skills-container {
+            margin-top: 30px;
+        }
+
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .skill-progress-bg {
+            background: #eee;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0;
+            /* Animated via JS */
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-chart-column" style="font-size: 2.2rem; color: #fff; margin-right: 12px;"></i>
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1;">
+                        <span class="logo-main">SCMO</span>
+                        <span class="logo-tagline">Solving Problems Through Data-Driven Excellence</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#blogs">Blogs</a></li>
+                    <li><a href="#about">ABOUT ME</a></li>
+                </ul>
+                <a href="https://www.linkedin.com/in/dipak-singh-a2770ba1/" target="_blank" class="btn-subscribe"><i
+                        class="fab fa-linkedin"></i> Connect on LinkedIn</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Supply Chain Management & Operations:<br><span id="typing-text"></span><span
+                    class="typing-cursor"></span></h1>
+            <p>SCM basically is empowering businesses with data-driven planning, inventory optimization, and strategic
+                forecasting
+                models</p>
+            <a href="#tools" class="btn-hero">Explore Free Tools</a>
+        </div>
+        <div class="scroll-down"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div class="video-placeholder">
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="about-text">
+                <h2>What is Supply Chain Management & Operations?</h2>
+                <p><strong>Supply Chain Management & Operations</strong> is the foundation of modern logistics. It
+                    transforms raw data
+                    into actionable insights, helping businesses reduce costs, improve service levels, and mitigate
+                    risks.</p>
+                <br>
+                <h3
+                    style="font-size: 1.5rem; margin-bottom: 15px; color: var(--primary-color); display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-user-circle"></i> ABOUT ME
+                </h3>
+                <p>I am <strong>Dipak Singh</strong>. With extensive experience in the field, I help organizations
+                    leverage data to solve complex supply chain challenges. This platform is a collection of my tools,
+                    methodologies, and insights designed to help you succeed.</p>
+
+                <div class="skills-container">
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Supply Chain Strategy</span><span>95%</span></div>
+                        <div class="skill-progress-bg">
+                            <div class="skill-progress-fill" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Data Analytics (Python/SQL)</span><span>90%</span></div>
+                        <div class="skill-progress-bg">
+                            <div class="skill-progress-fill" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info"><span>Power BI / Tableau</span><span>85%</span></div>
+                        <div class="skill-progress-bg">
+                            <div class="skill-progress-fill" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+                <a href="#" style="color: var(--primary-color); font-weight: bold;">Read My Full Bio &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title">Free Supply Chain Analytics Tools</h2>
+            <p style="max-width: 700px; margin: -30px auto 50px auto; color: #666;">
+                Standardized templates and calculators to streamline your daily operations.
+            </p>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <i class="fas fa-calculator fa-2x" style="color:orange; margin-bottom:15px;"></i>
+                    <h3>Safety Stock Calculator</h3>
+                    <p>Calculate the optimal buffer stock to prevent stockouts while minimizing holding costs.</p>
+                    <a href="#" class="tool-link">Download Excel</a>
+                </div>
+                <div class="tool-card">
+                    <i class="fas fa-chart-line fa-2x" style="color:orange; margin-bottom:15px;"></i>
+                    <h3>EOQ Model Builder</h3>
+                    <p>Economic Order Quantity model to determine the ideal order size and frequency.</p>
+                    <a href="#" class="tool-link">View Model</a>
+                </div>
+                <div class="tool-card">
+                    <i class="fas fa-truck-loading fa-2x" style="color:orange; margin-bottom:15px;"></i>
+                    <h3>Inventory Turnover</h3>
+                    <p>Analyze how efficiently your inventory is being managed and sold over time.</p>
+                    <a href="#" class="tool-link">Use Calculator</a>
+                </div>
+                <div class="tool-card">
+                    <i class="fas fa-boxes fa-2x" style="color:orange; margin-bottom:15px;"></i>
+                    <h3>Demand Forecasting</h3>
+                    <p>Simple moving average and exponential smoothing templates for beginners.</p>
+                    <a href="#" class="tool-link">Get Template</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #000; color: white;">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 style="color:white;">Creating Impact Through Data</h2>
+                <p style="opacity: 0.8;">Dashboards are the cockpit of the supply chain. I specialize in building Power
+                    BI and Tableau dashboards that provide real-time visibility into:</p>
+                <ul style="margin-top: 20px; line-height: 2;">
+                    <li><i class="fas fa-check" style="color:var(--accent-color); margin-right:10px;"></i> Inventory
+                        Health & Aging</li>
+                    <li><i class="fas fa-check" style="color:var(--accent-color); margin-right:10px;"></i> Supplier
+                        Performance Scorecards</li>
+                    <li><i class="fas fa-check" style="color:var(--accent-color); margin-right:10px;"></i> Logistics
+                        Cost Analysis</li>
+                    <li><i class="fas fa-check" style="color:var(--accent-color); margin-right:10px;"></i> On-Time
+                        In-Full (OTIF) Metrics</li>
+                </ul>
+            </div>
+            <div class="video-placeholder"
+                style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80'); border: 2px solid #333;">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="blogs">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Recent Insights</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Forecasting</span>
+                        <h3>Incorporating AI into Demand Planning</h3>
+                        <p>How machine learning is shifting the paradigm from historical averages to predictive sensing.
+                        </p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Risk Mgmt</span>
+                        <h3>Supply Chain Resilience in 2025</h3>
+                        <p>Strategies to buffer against global disruptions without inflating working capital.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Best Practices</span>
+                        <h3>Calculating Safety Stock Correctly</h3>
+                        <p>Why the standard formula might be failing you and how to adjust for lead time variability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Dipak Singh</h4>
+                    <p>Supply Chain Analytics Professional.<br>Connecting data to logistics decisions.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/dipak-singh-a2770ba1/" target="_blank"
+                            class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-btn"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Me</a></li>
+                        <li><a href="#">Consulting</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay Updated</h4>
+                    <div class="newsletter-box">
+                        <p style="margin-bottom: 10px; font-size: 0.9rem;">Get the latest tools and templates.</p>
+                        <form>
+                            <input type="email" placeholder="Your Email Address">
+                            <button type="button" class="btn-subscribe" style="width: 100%;">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Dipak Singh. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Typing Animation ---
+        const typingText = "The Hub for Tools, Insights & Strategies";
+        const typingElement = document.getElementById('typing-text');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < typingText.length) {
+                typingElement.innerHTML += typingText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 50); // Typing speed
+            }
+        }
+
+        // Start typing after a short delay
+        window.onload = function () {
+            setTimeout(typeWriter, 500);
+        };
+
+        // --- 2. Navbar Glassmorphism on Scroll ---
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- 3. Scroll Reveal Animation (Intersection Observer) ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+
+                    // Animate skills if this is the about section
+                    if (entry.target.querySelector('.skill-progress-fill')) {
+                        const skills = entry.target.querySelectorAll('.skill-progress-fill');
+                        skills.forEach(skill => {
+                            skill.style.width = skill.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .tool-card, .blog-card').forEach(section => {
+            section.classList.add('fade-in-section');
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
